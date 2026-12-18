@@ -1,5 +1,5 @@
 {
- "as_of": "14 Dec 2026",
+ "as_of": "18 Dec 2026",
  "note": "Mirror of rbchy/ranajitchowdhury docs/portfolio.json (single source of truth). Test numbers are the latest green CI run of each repository on its main branch (10 Nov 2026; dhoom-vivekananda-samiti added 16 Nov 2026; 72 database security checks, then 76 Playwright end-to-end tests: 162 in all, 20 Nov 2026; 281 in all after prayer and music, voice memories, devotees' blog, money receipts and audit accounts: 145 Playwright end-to-end · 98 database security · 38 unit, 14 Dec 2026). tools/check_site.py checks README.md, index.html, resume.html and project-status.svg against it.",
  "areas": [
   {
@@ -123,8 +123,8 @@
    "name": "dhoom-vivekananda-samiti",
    "area": "app",
    "stack": "React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Actions · GitHub Pages",
-   "tests": 281,
-   "result": "281 / 281 (145 Playwright E2E · 98 DB security · 38 unit)",
+   "tests": 615,
+   "result": "615 / 615 (383 Playwright E2E · 147 DB security · 85 unit)",
    "workflow": "ci.yml"
   },
   {
