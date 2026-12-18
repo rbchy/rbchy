@@ -81,7 +81,7 @@ the website and the resume agree with it.
 | 🌲 Amazon Cypress | 39 / 39 in Chrome, Firefox and Edge |
 | 🎭 QA Brains Python + Playwright | 15 / 15 in Chromium and Firefox |
 | 🎭 QA Brains TypeScript + Playwright | 15 / 15 |
-| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 281 / 281: 145 Playwright end-to-end (desktop + phone) · 98 database security checks on PostgreSQL 16 · 38 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
+| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 281 / 281: 145 Playwright end-to-end (desktop, phone, iPhone, Firefox) · 98 database security checks on PostgreSQL 16 · 38 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
 
 <div align="center">
 <img src="project-status.svg" alt="Project status board (14 Dec 2026): 38 public repositories, 38 of 38 with green CI, 5,497 automated tests; tests by area: full-stack applications 4,806, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,489, Dhoom Vivekananda Samiti 281, Payroll automation 260" width="100%" />

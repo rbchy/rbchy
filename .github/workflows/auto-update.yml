@@ -1,0 +1,96 @@
+# Keeps the GitHub profile (README.md), the website (index.html) and the resume (resume.html + resume.pdf)
+# up to date with every repository, by themselves.
+#
+# Every 2 hours (and by hand: Actions → "Portfolio auto-update" → Run workflow) it:
+#   1. reads portfolio-stats.json from each repository that publishes one (its own CI writes it),
+#   2. checks the latest CI run of every repository and looks for new public repositories,
+#   3. if a test count changed: updates data/portfolio.json, the README, the website and its 6 translations,
+#      the resume and its PDF, and the status board; runs every site check; commits only if all pass,
+#   4. writes what it found (new repositories, CI not green, problems) to the issue "Portfolio auto-update report".
+name: Portfolio auto-update
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [repo-updated]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read every repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/refresh_portfolio.py
+
+      - name: Did anything change?
+        id: diff
+        run: |
+          if git diff --quiet -- data/portfolio.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Install Playwright and pypdf
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          pip install playwright==1.63.0 pypdf==6.1.0
+          python -m playwright install --with-deps chromium
+
+      - name: Redraw the status board and the resume PDF, then run every site check
+        id: checks
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 tools/make_status_svg.py
+          python3 tools/make_resume_pdf.py
+          python3 tools/check_site.py
+          python3 tools/make_status_svg.py --check
+          python3 tools/make_resume_pdf.py --check
+          python3 i18n/check.py
+
+      - name: Commit and publish
+        if: steps.diff.outputs.changed == 'true' && steps.checks.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data README.md index.html resume.html resume.pdf project-status.svg i18n
+          git commit -m "Portfolio auto-update: $(python3 -c "import json;d=json.load(open('data/portfolio.json'));print(f\"{sum(r['tests'] for r in d['repos']):,} automated tests, {len(d['repos'])} repositories ({d['as_of']})\")")"
+          git push
+
+      - name: Report what was found
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECKS: ${{ steps.checks.outcome }}
+        run: |
+          touch _report.md
+          if [ "$CHECKS" = "failure" ]; then
+            printf '\n**A site check failed, so nothing was published.** See the run: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> _report.md
+          fi
+          # only new repositories, CI that is not green, problems and failed checks need you; plain updates do not
+          if ! grep -qE '🆕|❌|⚠️|check failed' _report.md; then echo "Nothing needs attention."; exit 0; fi
+          title="Portfolio auto-update report"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          body="$(printf 'Run of %s\n\n' "$(date -u '+%d %b %Y %H:%M UTC')"; cat _report.md)"
+          if [ -n "$number" ]; then
+            # say it only once: skip when the last report said the same
+            last=$(gh issue view "$number" --json comments,body --jq '(.comments[-1].body // .body)' | tail -n +3)
+            if [ "$last" = "$(cat _report.md)" ]; then echo "Same as the last report."; exit 0; fi
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
