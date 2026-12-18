@@ -61,7 +61,8 @@ def main():
 
     # website
     need('index.html', f'<span>{fmt(shop)}</span>', 'Shop tile')
-    need('index.html', f'{fmt(total)} automated tests', 'latest news')
+    need('index.html', f'data-stat="total">{fmt(total)}<', 'hero: automated tests across all repositories')
+    need('index.html', f'data-stat="repos">{len(repos)}<', 'hero: public repositories')
     need('index.html', f'({fmt(shop)} automated tests', 'og:description')
 
     # resume
