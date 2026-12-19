@@ -82,9 +82,17 @@ jobs:
             printf '\n**A site check failed, so nothing was published.** See the run: %s\n' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> _report.md
           fi
           # only new repositories, CI that is not green, problems and failed checks need you; plain updates do not
-          if ! grep -qE '🆕|❌|⚠️|check failed' _report.md; then echo "Nothing needs attention."; exit 0; fi
           title="Portfolio auto-update report"
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if ! grep -qE '🆕|❌|⚠️|check failed' _report.md; then
+            echo "Nothing needs attention."
+            # everything is fine again: say so on the open report and close it
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body "$(date -u '+%d %b %Y %H:%M UTC'): every repository's CI is green again and nothing else needs attention, so this report is closed. It opens again by itself if something comes up."
+              gh issue close "$number"
+            fi
+            exit 0
+          fi
           body="$(printf 'Run of %s\n\n' "$(date -u '+%d %b %Y %H:%M UTC')"; cat _report.md)"
           if [ -n "$number" ]; then
             # say it only once: skip when the last report said the same
