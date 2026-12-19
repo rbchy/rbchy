@@ -1,0 +1,76 @@
+# Reusable: counts a repository's tests from its CI run and publishes portfolio-stats.json.
+#
+# A portfolio repository calls it as the last job of its CI, after its test jobs have uploaded their
+# JUnit XML reports as artifacts:
+#
+#   portfolio-stats:
+#     needs: [unit, e2e]
+#     permissions:
+#       contents: write
+#     uses: rbchy/rbchy/.github/workflows/portfolio-stats.yml@main
+#
+# On the default branch (push, schedule or by hand) it commits portfolio-stats.json when the numbers change.
+# On a pull request it only shows the numbers in the run summary (nothing is committed).
+# rbchy/rbchy reads portfolio-stats.json every 2 hours and updates the profile, website and resume.
+name: Portfolio stats (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      files:
+        description: "Report files to count (space-separated globs inside the artifacts)"
+        type: string
+        default: "**/TEST-*.xml **/*junit*.xml **/*-results.xml"
+      count:
+        description: "unique: a test counts once even if several reports hold it; all: every report counts"
+        type: string
+        default: unique
+      result:
+        description: "Optional result text with {tests} {passed} {skipped} {count:ARTIFACT_PREFIX}; empty keeps the portfolio's wording"
+        type: string
+        default: ""
+
+jobs:
+  stats:
+    name: Portfolio stats
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # counting is a report, never a gate: a problem here must not turn the repository's CI red
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/checkout@v4
+        with:
+          repository: rbchy/rbchy
+          ref: main
+          path: .portfolio-tools
+          sparse-checkout: tools/junit_stats.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/reports
+
+      - name: Count the tests
+        env:
+          FILES: ${{ inputs.files }}
+          COUNT: ${{ inputs.count }}
+          RESULT: ${{ inputs.result }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/reports"
+          python3 .portfolio-tools/tools/junit_stats.py --name "${GITHUB_REPOSITORY#*/}" \
+            --reports "$RUNNER_TEMP/reports" --files "$FILES" --count "$COUNT" --result "$RESULT"
+          rm -rf .portfolio-tools
+
+      - name: Commit portfolio-stats.json if the numbers changed
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        run: |
+          git add portfolio-stats.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "The numbers did not change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Portfolio stats: $(python3 -c "import json;print(json.load(open('portfolio-stats.json'))['result'])")"
+          git pull --rebase -q origin "$GITHUB_REF_NAME" && git push || echo "::warning::could not push portfolio-stats.json (it will be tried again on the next green run)"
