@@ -1,5 +1,5 @@
 {
- "as_of": "18 Dec 2026",
+ "as_of": "19 Dec 2026",
  "note": "Mirror of rbchy/ranajitchowdhury docs/portfolio.json (single source of truth). Test numbers are the latest green CI run of each repository on its main branch (10 Nov 2026; dhoom-vivekananda-samiti added 16 Nov 2026; 72 database security checks, then 76 Playwright end-to-end tests: 162 in all, 20 Nov 2026; 281 in all after prayer and music, voice memories, devotees' blog, money receipts and audit accounts: 145 Playwright end-to-end · 98 database security · 38 unit, 14 Dec 2026). tools/check_site.py checks README.md, index.html, resume.html and project-status.svg against it.",
  "areas": [
   {
@@ -42,8 +42,8 @@
    "name": "RbcTcsWorld_ECommerceSuite",
    "area": "app",
    "stack": "Java 21 · Spring Boot 4.1 · PostgreSQL · React",
-   "tests": 1489,
-   "result": "1,489 tests · 18 / 18 gates",
+   "tests": 1492,
+   "result": "1,492 tests · 18 / 18 gates",
    "workflow": "ci.yml",
    "flagship": true
   },

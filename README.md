@@ -73,7 +73,7 @@ the website and the resume agree with it.
 |---|---|
 | 📦 Public repositories | **38** (36 with automated tests, 2 profile / portfolio repositories) |
 | 🟢 Green CI on `main` | **38 / 38** |
-| 🧪 Automated tests | **5,831** |
+| 🧪 Automated tests | **5,834** |
 | 🛍️ RbcTcsWorld Shop | 2,039 tests (2,034 passed, 5 skipped by design) · 19 / 19 gates · 0 flaky |
 | ⭐ E-Commerce Suite | 1,489 tests · 18 / 18 gates · 89.3 % mutation score |
 | 💼 Payroll (desktop + MySQL) | 260 / 260 and 160 / 160 against a real MySQL 8 in CI |
@@ -84,13 +84,13 @@ the website and the resume agree with it.
 | 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 615 / 615: 383 Playwright end-to-end (desktop, phone, iPhone, Firefox) · 147 database security checks on PostgreSQL 16 · 85 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
 
 <div align="center">
-<img src="project-status.svg" alt="Project status board (18 Dec 2026): 38 public repositories, 38 of 38 with green CI, 5,831 automated tests; tests by area: full-stack applications 5,140, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,489, Dhoom Vivekananda Samiti 615, Payroll automation 260" width="100%" />
+<img src="project-status.svg" alt="Project status board (19 Dec 2026): 38 public repositories, 38 of 38 with green CI, 5,834 automated tests; tests by area: full-stack applications 5,143, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,492, Dhoom Vivekananda Samiti 615, Payroll automation 260" width="100%" />
 </div>
 
 ```mermaid
 pie showData
     title 5,497 automated tests by area
-    "Full-stack applications" : 5140
+    "Full-stack applications" : 5143
     "Web UI automation" : 391
     "Mobile (Appium)" : 240
     "API automation" : 60
@@ -142,7 +142,7 @@ Shoppers also get guest checkout, an address book, a faceted filter panel, flash
 is the test system around it.
 
 [![CI](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite/actions/workflows/ci.yml/badge.svg)](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/automated%20tests-1489-brightgreen?style=flat-square)
+![Tests](https://img.shields.io/badge/automated%20tests-1492-brightgreen?style=flat-square)
 [![Coverage](https://img.shields.io/badge/line%20coverage-97.3%25-brightgreen?style=flat-square)](https://rbchy.github.io/RbcTcsWorld_ECommerceSuite/coverage/)
 [![Mutation](https://img.shields.io/badge/mutation%20score-89.3%25-brightgreen?style=flat-square)](https://rbchy.github.io/RbcTcsWorld_ECommerceSuite/mutation/)
 [![Allure](https://img.shields.io/badge/Allure-live%20report-orange?style=flat-square)](https://rbchy.github.io/RbcTcsWorld_ECommerceSuite/)
@@ -667,7 +667,7 @@ pie showData
 | 30 | [RbcTcsWorld-EPMS](https://github.com/rbchy/RbcTcsWorld-EPMS) | 💻 App | Full-stack payroll — Spring Boot REST API + test suite |
 | 31 | [RbcTcsWorld_ClinTrial-Connect](https://github.com/rbchy/RbcTcsWorld_ClinTrial-Connect) | 💻 App | Spring Boot clinical-trial patient matching, 115+ automated tests |
 | 32 | [RbcTcsWorld](https://github.com/rbchy/RbcTcsWorld) | 💻 App | 🛍️ RbcTcsWorld Shop: the suite on its way to a live store, Amazon affiliate site first; 2,039 tests, 19 CI gates |
-| 33 | [RbcTcsWorld_ECommerceSuite](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite) | 💻 App | ⭐ Spring Boot 4 e-commerce + 1489 automated tests, 18 CI quality gates |
+| 33 | [RbcTcsWorld_ECommerceSuite](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite) | 💻 App | ⭐ Spring Boot 4 e-commerce + 1492 automated tests, 18 CI quality gates |
 | 34 | [RbcTcsWorld_PharmaPackQMS](https://github.com/rbchy/RbcTcsWorld_PharmaPackQMS) | 💻 App | Pharmaceutical packaging quality management (QMS) |
 | 35 | [RbcTcsWorld_PharmaPackQMS_Serialization](https://github.com/rbchy/RbcTcsWorld_PharmaPackQMS_Serialization) | 💻 App | Pharma packaging QMS + serialization, CI and desktop builds for Windows / macOS / Linux |
 | 36 | [RbcTcsWorld_Pharmaceuticals_PMC](https://github.com/rbchy/RbcTcsWorld_Pharmaceuticals_PMC) | 💻 App | Pharma Packaging Execution System — Java Swing desktop app |
@@ -916,7 +916,7 @@ erDiagram
 |---|---|
 | [ranajitchowdhury](https://github.com/rbchy/ranajitchowdhury) | Portfolio repository; owns the original `docs/portfolio.json` mirrored here |
 | [RbcTcsWorld](https://github.com/rbchy/RbcTcsWorld) | RbcTcsWorld Shop, 2,039 tests |
-| [RbcTcsWorld_ECommerceSuite](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite) | Flagship test system, 1,489 tests |
+| [RbcTcsWorld_ECommerceSuite](https://github.com/rbchy/RbcTcsWorld_ECommerceSuite) | Flagship test system, 1,492 tests |
 
 ---
 
