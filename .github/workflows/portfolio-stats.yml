@@ -1,7 +1,7 @@
 # Reusable: counts a repository's tests from its CI run and publishes portfolio-stats.json.
 #
 # A portfolio repository calls it as the last job of its CI, after its test jobs have uploaded their
-# JUnit XML reports as artifacts:
+# JUnit XML reports as artifacts named junit-<something>:
 #
 #   portfolio-stats:
 #     needs: [unit, e2e]
@@ -50,8 +50,10 @@ jobs:
           sparse-checkout: tools/junit_stats.py
           sparse-checkout-cone-mode: false
 
+      # only the reports the test jobs keep for this count (artifacts named junit-…)
       - uses: actions/download-artifact@v4
         with:
+          pattern: junit-*
           path: ${{ runner.temp }}/reports
 
       - name: Count the tests
