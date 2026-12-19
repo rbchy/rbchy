@@ -45,7 +45,7 @@ def read_cases(reports, patterns):
             if not f.is_file() or not any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.removeprefix('**/')) for p in patterns):
                 continue
             if f.suffix == '.json':
-                cases += read_cucumber_json(f)
+                cases += [(f'{artifact.name}/{rel}',) + c for c in read_cucumber_json(f)]
                 continue
             try:
                 root = ET.parse(f).getroot()
@@ -55,7 +55,7 @@ def read_cases(reports, patterns):
                 key = (case.get('classname') or '', case.get('name') or '')
                 skipped = case.find('skipped') is not None
                 failed = case.find('failure') is not None or case.find('error') is not None
-                cases.append((key, skipped, failed))
+                cases.append((f'{artifact.name}/{rel}', key, skipped, failed))
         if cases:
             out[artifact.name] = cases
     return out
@@ -89,18 +89,22 @@ def read_cucumber_json(path):
 
 
 def tally(cases, unique):
-    seen, passed, skipped, failed = set(), 0, 0, 0
-    for key, skip, fail in cases:
-        if unique:
-            if key in seen:
-                continue
-            seen.add(key)
-        if fail:
-            failed += 1
-        elif skip:
-            skipped += 1
-        else:
-            passed += 1
+    """(passed, skipped, failed). unique: a test held by several report files (TestNG's two report styles,
+    the same suite in several browsers) counts once, but a name that repeats inside one file (Cucumber
+    scenario outline rows) counts every time: per test name, the most times any one file holds it."""
+    if not unique:
+        rows = [(skip, fail) for _f, _k, skip, fail in cases]
+    else:
+        per_file, status = {}, {}
+        for f, key, skip, fail in cases:
+            per_file.setdefault(key, {}).setdefault(f, 0)
+            per_file[key][f] += 1
+            old = status.get(key, (True, False))
+            status[key] = (old[0] and skip, old[1] or fail)
+        rows = [status[key] for key, files in per_file.items() for _ in range(max(files.values()))]
+    passed = sum(1 for skip, fail in rows if not skip and not fail)
+    skipped = sum(1 for skip, fail in rows if skip and not fail)
+    failed = sum(1 for _skip, fail in rows if fail)
     return passed, skipped, failed
 
 
