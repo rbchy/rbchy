@@ -8,7 +8,7 @@ of its CI). rbchy/rbchy's tools/refresh_portfolio.py then reads portfolio-stats.
                            [--old-data URL_OR_FILE] [--out portfolio-stats.json]
 
 DIR holds the run's downloaded artifacts, one folder per artifact (actions/download-artifact).
-Counted: every <testcase> in the matching XML files. A test with <skipped/> counts as skipped; a run with a
+Counted: every <testcase> in the matching JUnit XML files, and every scenario in matching Cucumber JSON files. A test with <skipped/> counts as skipped; a run with a
 failure or error is not counted at all (the job only runs after green tests, so this is a safety net).
 --count unique (default) counts a test once even when several reports hold it (TestNG's two report styles,
 the same suite in several browsers). --count all counts every report.
@@ -40,9 +40,12 @@ def read_cases(reports, patterns):
     out = {}
     for artifact in sorted(p for p in pathlib.Path(reports).iterdir() if p.is_dir()):
         cases = []
-        for f in sorted(artifact.rglob('*.xml')):
+        for f in sorted(artifact.rglob('*')):
             rel = f.relative_to(artifact).as_posix()
-            if not any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.removeprefix('**/')) for p in patterns):
+            if not f.is_file() or not any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.removeprefix('**/')) for p in patterns):
+                continue
+            if f.suffix == '.json':
+                cases += read_cucumber_json(f)
                 continue
             try:
                 root = ET.parse(f).getroot()
@@ -56,6 +59,33 @@ def read_cases(reports, patterns):
         if cases:
             out[artifact.name] = cases
     return out
+
+
+def read_cucumber_json(path):
+    """Scenarios in a Cucumber JSON report (cucumber-js, Cypress cucumber preprocessor, Behave json):
+    a list of features, each with "elements"; a scenario fails if a step failed, passes if every step passed."""
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (ValueError, UnicodeDecodeError):
+        return []
+    if not isinstance(data, list):
+        return []
+    cases = []
+    for feature in data:
+        if not isinstance(feature, dict):
+            continue
+        for el in feature.get('elements') or []:
+            if el.get('type', 'scenario') not in ('scenario', 'scenario_outline') or el.get('keyword', '').strip().lower() == 'background':
+                continue
+            key = (feature.get('uri') or feature.get('name') or '', f"{el.get('id') or el.get('name')}:{el.get('line', '')}")
+            if el.get('status'):  # Behave writes the scenario's status
+                status = {el['status']}
+            else:
+                status = {(st.get('result') or {}).get('status', 'skipped') for st in el.get('steps') or []}
+            failed = bool(status & {'failed', 'error', 'undefined', 'ambiguous'})
+            skipped = not failed and status != {'passed'}
+            cases.append((key, skipped, failed))
+    return cases
 
 
 def tally(cases, unique):
