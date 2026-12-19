@@ -8,7 +8,7 @@ of its CI). rbchy/rbchy's tools/refresh_portfolio.py then reads portfolio-stats.
                            [--old-data URL_OR_FILE] [--out portfolio-stats.json]
 
 DIR holds the run's downloaded artifacts, one folder per artifact (actions/download-artifact).
-Counted: every <testcase> in the matching XML files. A test with <skipped/> counts as skipped; a run with a
+Counted: every <testcase> in the matching JUnit XML files, and every scenario in matching Cucumber JSON files. A test with <skipped/> counts as skipped; a run with a
 failure or error is not counted at all (the job only runs after green tests, so this is a safety net).
 --count unique (default) counts a test once even when several reports hold it (TestNG's two report styles,
 the same suite in several browsers). --count all counts every report.
@@ -40,9 +40,12 @@ def read_cases(reports, patterns):
     out = {}
     for artifact in sorted(p for p in pathlib.Path(reports).iterdir() if p.is_dir()):
         cases = []
-        for f in sorted(artifact.rglob('*.xml')):
+        for f in sorted(artifact.rglob('*')):
             rel = f.relative_to(artifact).as_posix()
-            if not any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.removeprefix('**/')) for p in patterns):
+            if not f.is_file() or not any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(rel, p.removeprefix('**/')) for p in patterns):
+                continue
+            if f.suffix == '.json':
+                cases += [(f'{artifact.name}/{rel}',) + c for c in read_cucumber_json(f)]
                 continue
             try:
                 root = ET.parse(f).getroot()
@@ -52,25 +55,56 @@ def read_cases(reports, patterns):
                 key = (case.get('classname') or '', case.get('name') or '')
                 skipped = case.find('skipped') is not None
                 failed = case.find('failure') is not None or case.find('error') is not None
-                cases.append((key, skipped, failed))
+                cases.append((f'{artifact.name}/{rel}', key, skipped, failed))
         if cases:
             out[artifact.name] = cases
     return out
 
 
-def tally(cases, unique):
-    seen, passed, skipped, failed = set(), 0, 0, 0
-    for key, skip, fail in cases:
-        if unique:
-            if key in seen:
+def read_cucumber_json(path):
+    """Scenarios in a Cucumber JSON report (cucumber-js, Cypress cucumber preprocessor, Behave json):
+    a list of features, each with "elements"; a scenario fails if a step failed, passes if every step passed."""
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+    except (ValueError, UnicodeDecodeError):
+        return []
+    if not isinstance(data, list):
+        return []
+    cases = []
+    for feature in data:
+        if not isinstance(feature, dict):
+            continue
+        for el in feature.get('elements') or []:
+            if el.get('type', 'scenario') not in ('scenario', 'scenario_outline') or el.get('keyword', '').strip().lower() == 'background':
                 continue
-            seen.add(key)
-        if fail:
-            failed += 1
-        elif skip:
-            skipped += 1
-        else:
-            passed += 1
+            key = (feature.get('uri') or feature.get('name') or '', f"{el.get('id') or el.get('name')}:{el.get('line', '')}")
+            if el.get('status'):  # Behave writes the scenario's status
+                status = {el['status']}
+            else:
+                status = {(st.get('result') or {}).get('status', 'skipped') for st in el.get('steps') or []}
+            failed = bool(status & {'failed', 'error', 'undefined', 'ambiguous'})
+            skipped = not failed and status != {'passed'}
+            cases.append((key, skipped, failed))
+    return cases
+
+
+def tally(cases, unique):
+    """(passed, skipped, failed). unique: a test held by several report files (TestNG's two report styles,
+    the same suite in several browsers) counts once, but a name that repeats inside one file (Cucumber
+    scenario outline rows) counts every time: per test name, the most times any one file holds it."""
+    if not unique:
+        rows = [(skip, fail) for _f, _k, skip, fail in cases]
+    else:
+        per_file, status = {}, {}
+        for f, key, skip, fail in cases:
+            per_file.setdefault(key, {}).setdefault(f, 0)
+            per_file[key][f] += 1
+            old = status.get(key, (True, False))
+            status[key] = (old[0] and skip, old[1] or fail)
+        rows = [status[key] for key, files in per_file.items() for _ in range(max(files.values()))]
+    passed = sum(1 for skip, fail in rows if not skip and not fail)
+    skipped = sum(1 for skip, fail in rows if skip and not fail)
+    failed = sum(1 for _skip, fail in rows if fail)
     return passed, skipped, failed
 
 
