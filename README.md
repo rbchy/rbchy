@@ -73,7 +73,7 @@ the website and the resume agree with it.
 |---|---|
 | 📦 Public repositories | **38** (36 with automated tests, 2 profile / portfolio repositories) |
 | 🟢 Green CI on `main` | **38 / 38** |
-| 🧪 Automated tests | **5,896** |
+| 🧪 Automated tests | **5,947** |
 | 🛍️ RbcTcsWorld Shop | 2,039 tests (2,034 passed, 5 skipped by design) · 19 / 19 gates · 0 flaky |
 | ⭐ E-Commerce Suite | 1,489 tests · 18 / 18 gates · 89.3 % mutation score |
 | 💼 Payroll (desktop + MySQL) | 260 / 260 and 160 / 160 against a real MySQL 8 in CI |
@@ -84,13 +84,13 @@ the website and the resume agree with it.
 | 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 677 / 677: 417 Playwright end-to-end (desktop, phone, iPhone, Firefox) · 173 database security checks on PostgreSQL 16 · 87 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
 
 <div align="center">
-<img src="project-status.svg" alt="Project status board (21 Dec 2026): 38 public repositories, 38 of 38 with green CI, 5,896 automated tests; tests by area: full-stack applications 5,205, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,492, Dhoom Vivekananda Samiti 677, Payroll automation 260" width="100%" />
+<img src="project-status.svg" alt="Project status board (23 Dec 2026): 38 public repositories, 38 of 38 with green CI, 5,947 automated tests; tests by area: full-stack applications 5,256, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,492, Dhoom Vivekananda Samiti 677, Payroll automation 260" width="100%" />
 </div>
 
 ```mermaid
 pie showData
     title 5,497 automated tests by area
-    "Full-stack applications" : 5205
+    "Full-stack applications" : 5256
     "Web UI automation" : 391
     "Mobile (Appium)" : 240
     "API automation" : 60
