@@ -1,5 +1,5 @@
 {
- "as_of": "23 Dec 2026",
+ "as_of": "24 Dec 2026",
  "note": "Mirror of rbchy/ranajitchowdhury docs/portfolio.json (single source of truth). Test numbers are the latest green CI run of each repository on its main branch (10 Nov 2026; dhoom-vivekananda-samiti added 16 Nov 2026; 72 database security checks, then 76 Playwright end-to-end tests: 162 in all, 20 Nov 2026; 281 in all after prayer and music, voice memories, devotees' blog, money receipts and audit accounts: 145 Playwright end-to-end · 98 database security · 38 unit, 14 Dec 2026). tools/check_site.py checks README.md, index.html, resume.html and project-status.svg against it.",
  "areas": [
   {
@@ -91,8 +91,8 @@
    "name": "RbcTcsWorld_PharmaPackQMS_Serialization",
    "area": "app",
    "stack": "Java · desktop builds (Windows, macOS, Linux)",
-   "tests": 129,
-   "result": "129 / 129",
+   "tests": 208,
+   "result": "208 / 208",
    "workflow": "ci.yml"
   },
   {
