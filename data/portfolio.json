@@ -91,8 +91,8 @@
    "name": "RbcTcsWorld_PharmaPackQMS_Serialization",
    "area": "app",
    "stack": "Java · desktop builds (Windows, macOS, Linux)",
-   "tests": 208,
-   "result": "208 / 208",
+   "tests": 299,
+   "result": "299 / 299",
    "workflow": "ci.yml"
   },
   {
@@ -123,8 +123,8 @@
    "name": "dhoom-vivekananda-samiti",
    "area": "app",
    "stack": "React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Actions · GitHub Pages",
-   "tests": 677,
-   "result": "677 / 677 (417 Playwright E2E · 173 DB security · 87 unit)",
+   "tests": 706,
+   "result": "706 / 706 (428 Playwright E2E · 190 DB security · 88 unit)",
    "workflow": "ci.yml"
   },
   {
