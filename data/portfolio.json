@@ -91,8 +91,8 @@
    "name": "RbcTcsWorld_PharmaPackQMS_Serialization",
    "area": "app",
    "stack": "Java · desktop builds (Windows, macOS, Linux)",
-   "tests": 323,
-   "result": "323 / 323",
+   "tests": 430,
+   "result": "430 / 430",
    "workflow": "ci.yml"
   },
   {
