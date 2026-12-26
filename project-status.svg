@@ -1,4 +1,4 @@
-<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project status board (26 Dec 2026): 38 public repositories, 38 with green CI, 6,281 automated tests; RbcTcsWorld Shop 2,039 tests.">
+<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project status board (26 Dec 2026): 38 public repositories, 38 with green CI, 6,283 automated tests; RbcTcsWorld Shop 2,039 tests.">
 <rect width="1000" height="560" rx="12" fill="#141321"/>
 <text x="32" y="48" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fe428e">Project Status Board</text>
 <text x="32" y="72" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#c3c2b7">38 public repositories · numbers from the latest green CI run on main (26 Dec 2026)</text>
@@ -11,7 +11,7 @@
 <text x="285" y="156" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">green CI on main</text>
 <text x="285" y="173" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">GitHub Actions on every push</text>
 <rect x="506" y="92" width="221" height="92" rx="10" fill="#1f1e33"/>
-<text x="522" y="134" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">6,281</text>
+<text x="522" y="134" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">6,283</text>
 <text x="522" y="156" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">automated tests</text>
 <text x="522" y="173" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">sum over all repositories</text>
 <rect x="743" y="92" width="221" height="92" rx="10" fill="#1f1e33"/>
@@ -19,18 +19,18 @@
 <text x="759" y="156" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#c3c2b7">RbcTcsWorld Shop</text>
 <text x="759" y="173" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">19 / 19 CI quality gates</text>
 <text x="32" y="222" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Automated tests by area</text>
-<path d="M130.00,263.00 A82,82 0 0 1 161.25,269.19" fill="none" stroke="#4fb3a9" stroke-width="26"><title>Web UI automation: 391</title></path>
-<path d="M161.26,269.19 A82,82 0 1 1 105.75,266.67" fill="none" stroke="#f4b04a" stroke-width="26"><title>Full-stack applications: 5,590</title></path>
-<path d="M105.76,266.66 A82,82 0 0 1 125.07,263.15" fill="none" stroke="#8fb8de" stroke-width="26"><title>Mobile (Appium): 240</title></path>
+<path d="M130.00,263.00 A82,82 0 0 1 161.24,269.19" fill="none" stroke="#4fb3a9" stroke-width="26"><title>Web UI automation: 391</title></path>
+<path d="M161.25,269.19 A82,82 0 1 1 105.76,266.67" fill="none" stroke="#f4b04a" stroke-width="26"><title>Full-stack applications: 5,592</title></path>
+<path d="M105.77,266.66 A82,82 0 0 1 125.07,263.15" fill="none" stroke="#8fb8de" stroke-width="26"><title>Mobile (Appium): 240</title></path>
 <path d="M125.08,263.15 A82,82 0 0 1 129.99,263.00" fill="none" stroke="#e58a8a" stroke-width="26"><title>API automation: 60</title></path>
-<text x="130" y="349" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">6,281</text>
+<text x="130" y="349" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#ffffff">6,283</text>
 <text x="130" y="369" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#c3c2b7">tests</text>
 <rect x="246" y="261" width="12" height="12" rx="3" fill="#4fb3a9"/>
 <text x="266" y="272" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Web UI automation</text>
 <text x="266" y="290" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">391 tests · 16 repositories</text>
 <rect x="246" y="309" width="12" height="12" rx="3" fill="#f4b04a"/>
 <text x="266" y="320" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Full-stack applications</text>
-<text x="266" y="338" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">5,590 tests · 13 repositories</text>
+<text x="266" y="338" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">5,592 tests · 13 repositories</text>
 <rect x="246" y="357" width="12" height="12" rx="3" fill="#8fb8de"/>
 <text x="266" y="368" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Mobile (Appium)</text>
 <text x="266" y="386" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b8a9e">240 tests · 5 repositories</text>
@@ -45,8 +45,8 @@
 <rect x="690" y="269" width="182.9" height="14" rx="3" fill="#f4b04a"><title>RbcTcsWorld_ECommerceSuite: 1,492 tests</title></rect>
 <text x="878.932810201079" y="280" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">1,492</text>
 <text x="470" y="304" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c3c2b7">dhoom-vivekananda-samiti</text>
-<rect x="690" y="293" width="87.1" height="14" rx="3" fill="#f4b04a"><title>dhoom-vivekananda-samiti: 710 tests</title></rect>
-<text x="783.0524767042668" y="304" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">710</text>
+<rect x="690" y="293" width="87.3" height="14" rx="3" fill="#f4b04a"><title>dhoom-vivekananda-samiti: 712 tests</title></rect>
+<text x="783.2976949485042" y="304" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">712</text>
 <text x="470" y="328" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#c3c2b7">RbcTcsWorld_PharmaPackQMS_Se…</text>
 <rect x="690" y="317" width="52.7" height="14" rx="3" fill="#f4b04a"><title>RbcTcsWorld_PharmaPackQMS_Serialization: 430 tests</title></rect>
 <text x="748.7219225110348" y="328" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">430</text>

@@ -73,7 +73,7 @@ the website and the resume agree with it.
 |---|---|
 | 📦 Public repositories | **38** (36 with automated tests, 2 profile / portfolio repositories) |
 | 🟢 Green CI on `main` | **38 / 38** |
-| 🧪 Automated tests | **6,281** |
+| 🧪 Automated tests | **6,283** |
 | 🛍️ RbcTcsWorld Shop | 2,039 tests (2,034 passed, 5 skipped by design) · 19 / 19 gates · 0 flaky |
 | ⭐ E-Commerce Suite | 1,489 tests · 18 / 18 gates · 89.3 % mutation score |
 | 💼 Payroll (desktop + MySQL) | 260 / 260 and 160 / 160 against a real MySQL 8 in CI |
@@ -81,16 +81,16 @@ the website and the resume agree with it.
 | 🌲 Amazon Cypress | 39 / 39 in Chrome, Firefox and Edge |
 | 🎭 QA Brains Python + Playwright | 15 / 15 in Chromium and Firefox |
 | 🎭 QA Brains TypeScript + Playwright | 15 / 15 |
-| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 710 / 710: 432 Playwright end-to-end (desktop, phone, iPhone, Firefox) · 190 database security checks on PostgreSQL 16 · 88 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
+| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) (new) | 712 / 712: 434 Playwright end-to-end (desktop, phone, iPhone, Firefox) · 190 database security checks on PostgreSQL 16 · 88 unit · [live site](https://rbchy.github.io/dhoom-vivekananda-samiti/) |
 
 <div align="center">
-<img src="project-status.svg" alt="Project status board (26 Dec 2026): 38 public repositories, 38 of 38 with green CI, 6,281 automated tests; tests by area: full-stack applications 5,590, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,492, Dhoom Vivekananda Samiti 710, Payroll automation 260" width="100%" />
+<img src="project-status.svg" alt="Project status board (26 Dec 2026): 38 public repositories, 38 of 38 with green CI, 6,283 automated tests; tests by area: full-stack applications 5,592, web UI 391, mobile 240, API 60; top repositories RbcTcsWorld Shop 2,039, E-Commerce Suite 1,492, Dhoom Vivekananda Samiti 712, Payroll automation 260" width="100%" />
 </div>
 
 ```mermaid
 pie showData
     title 5,497 automated tests by area
-    "Full-stack applications" : 5590
+    "Full-stack applications" : 5592
     "Web UI automation" : 391
     "Mobile (Appium)" : 240
     "API automation" : 60
@@ -503,7 +503,7 @@ Live **last-commit** badges update automatically from GitHub; test results are f
 | 🌲 [Amazon Cypress](https://github.com/rbchy/Amazon-Cypress-JavaScript-Automation) | JavaScript · Cypress 14 · Cucumber | ![passed](https://img.shields.io/badge/passed-39%20%C3%97%203%20browsers-22c55e?style=flat-square) | ![last commit](https://img.shields.io/github/last-commit/rbchy/Amazon-Cypress-JavaScript-Automation?style=flat-square&label=) |
 | 💼 [Payroll Management System](https://github.com/rbchy/PayrollManagementSystem) | Java 21 · Swing · MySQL 8 · JDBC · JUnit 5 | ![passed](https://img.shields.io/badge/passed-160-22c55e?style=flat-square) ![db](https://img.shields.io/badge/real-MySQL%208-155e75?style=flat-square) | ![last commit](https://img.shields.io/github/last-commit/rbchy/PayrollManagementSystem?style=flat-square&label=) |
 | 🏭 [PPES Pharma Packaging](https://github.com/rbchy/PPES-Pharmaceutical-Packaging-Management) | Java 17 · MySQL 8 · DAO/MVC | ![passed](https://img.shields.io/badge/passed-49-22c55e?style=flat-square) | ![last commit](https://img.shields.io/github/last-commit/rbchy/PPES-Pharmaceutical-Packaging-Management?style=flat-square&label=) |
-| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) | React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Pages | ![passed](https://img.shields.io/badge/passed-710-22c55e?style=flat-square) ![e2e](https://img.shields.io/badge/Playwright%20E2E-432-2EAD33?style=flat-square) | ![last commit](https://img.shields.io/github/last-commit/rbchy/dhoom-vivekananda-samiti?style=flat-square&label=) |
+| 🙏 [Dhoom Vivekananda Samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) | React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Pages | ![passed](https://img.shields.io/badge/passed-712-22c55e?style=flat-square) ![e2e](https://img.shields.io/badge/Playwright%20E2E-434-2EAD33?style=flat-square) | ![last commit](https://img.shields.io/github/last-commit/rbchy/dhoom-vivekananda-samiti?style=flat-square&label=) |
 
 <sub>Legend: ![](https://img.shields.io/badge/-passed-22c55e?style=flat-square) latest green CI run on `main` · ![](https://img.shields.io/badge/-skipped%20by%20design-f59e0b?style=flat-square) tests that need a real outside service, each with its reason</sub>
 
@@ -642,7 +642,7 @@ pie showData
 | 5 | [AppiumMobileAutomation](https://github.com/rbchy/AppiumMobileAutomation) | 📱 Mobile | Appium, TestNG & Allure — 22 device + 8 unit tests on an Android emulator in CI |
 | 6 | [AppiumTest_Andriod_Automation](https://github.com/rbchy/AppiumTest_Andriod_Automation) | 📱 Mobile | Appium, TestNG, Cucumber BDD, POM |
 | 7 | [BhojanAloy-Food-Coffee-Shop-POS-System](https://github.com/rbchy/BhojanAloy-Food-Coffee-Shop-POS-System) | 💻 App | Java Swing + MySQL point-of-sale with itemized bill preview |
-| 8 | [dhoom-vivekananda-samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) | 💻 App | Temple & community website — React, Supabase RLS, staff roles with approvals, 710 tests in CI (Playwright E2E + DB security) |
+| 8 | [dhoom-vivekananda-samiti](https://github.com/rbchy/dhoom-vivekananda-samiti) | 💻 App | Temple & community website — React, Supabase RLS, staff roles with approvals, 712 tests in CI (Playwright E2E + DB security) |
 | 9 | [Guru99TelTest](https://github.com/rbchy/Guru99TelTest) | 🌐 Web | Selenium/Java against the Guru99 demo site |
 | 10 | [InventoryControlManagement_JavaMySql](https://github.com/rbchy/InventoryControlManagement_JavaMySql) | 💻 App | Real-time inventory — Java 17, MySQL 8.0, JDBC |
 | 11 | [Multicart_Demo_Automation](https://github.com/rbchy/Multicart_Demo_Automation) | 🌐 Web | Multi-cart e-commerce — Java, Selenium, Cucumber |
