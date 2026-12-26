@@ -123,8 +123,8 @@
    "name": "dhoom-vivekananda-samiti",
    "area": "app",
    "stack": "React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Actions · GitHub Pages",
-   "tests": 712,
-   "result": "712 / 712 (434 Playwright E2E · 190 DB security · 88 unit)",
+   "tests": 716,
+   "result": "716 / 716 (438 Playwright E2E · 190 DB security · 88 unit)",
    "workflow": "ci.yml"
   },
   {
