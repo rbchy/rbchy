@@ -140,7 +140,7 @@
    "area": "web",
    "stack": "Java · Selenium · Cucumber · API · a11y · perf",
    "tests": 85,
-   "result": "83 passed · 2 skipped (bot wall)",
+   "result": "83 passed · 2 skipped",
    "workflow": "ci.yml"
   },
   {
